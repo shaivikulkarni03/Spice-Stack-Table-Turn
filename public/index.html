@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpiceStack – Log in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+<section class="auth-hero">
+  <h1 class="wordmark">Spice<br>Stack</h1>
+  <p>Book your table. Order before you arrive. Your food is plated when you sit down.</p>
+</section>
+<main class="auth-panel">
+  <div class="tabs-lite">
+    <button id="tab-login" class="on" type="button">Log in</button>
+    <button id="tab-register" type="button">Create account</button>
+  </div>
+  <div id="auth-form" class="auth-form">
+    <label id="name-wrap" hidden>Full name<input id="name" autocomplete="name"></label>
+    <label>Email<input id="email" type="email" autocomplete="email"></label>
+    <label>Password<input id="password" type="password" autocomplete="current-password"></label>
+    <p id="msg" class="msg" role="alert"></p>
+    <button id="submit" class="btn" type="button">Log in</button>
+    <p class="hint">Kitchen staff: kitchen@spicestack.in / kitchen123</p>
+  </div>
+</main>
+<script src="js/login.js"></script>
+</body>
+</html>

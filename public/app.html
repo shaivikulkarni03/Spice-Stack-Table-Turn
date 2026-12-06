@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpiceStack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <span class="brand">SpiceStack</span>
+  <nav id="nav">
+    <button data-tab="home" class="on">Home</button>
+    <button data-tab="reserve">Reserve</button>
+    <button data-tab="menu">Menu</button>
+    <button data-tab="mine">My bookings</button>
+    <button data-tab="kitchen" id="kitchen-tab" hidden>Kitchen</button>
+    <button data-tab="about">About</button>
+  </nav>
+  <button id="logout" class="link">Log out</button>
+</header>
+
+<main>
+  <section id="home" class="page on">
+    <h2 id="hello">Welcome</h2>
+    <p class="lead">Pick a table, choose your dishes, and the kitchen starts when you do.</p>
+    <div class="steps">
+      <div><b>Reserve</b><span>See which tables are free for your date and time.</span></div>
+      <div><b>Pre-order</b><span>Choose dishes from the menu for your booking.</span></div>
+      <div><b>Walk in</b><span>The kitchen already has your order on screen.</span></div>
+    </div>
+    <button class="btn" data-go="reserve">Reserve a table</button>
+  </section>
+
+  <section id="reserve" class="page">
+    <h2>Reserve a table</h2>
+    <div class="row">
+      <label>Date<input id="r-date" type="date"></label>
+      <label>Time
+        <select id="r-time">
+          <option>12:00</option><option>13:00</option><option>14:00</option><option>19:00</option><option selected>20:00</option><option>21:00</option>
+        </select>
+      </label>
+      <label>Guests<input id="r-guests" type="number" min="1" max="8" value="2"></label>
+    </div>
+    <div id="floor" class="floor"></div>
+    <p class="legend"><i class="free"></i> Free <i class="taken"></i> Booked <i class="pick"></i> Your pick</p>
+    <p id="r-msg" class="msg" role="alert"></p>
+    <button id="r-book" class="btn">Book this table</button>
+  </section>
+
+  <section id="menu" class="page">
+    <h2>Menu and pre-order</h2>
+    <label class="inline">Order for booking
+      <select id="o-res"></select>
+    </label>
+    <div id="menu-list"></div>
+    <div class="cart"><span id="cart-total">Total ₹0</span><button id="o-send" class="btn">Send to kitchen</button></div>
+    <p id="o-msg" class="msg" role="alert"></p>
+  </section>
+
+  <section id="mine" class="page">
+    <h2>My bookings</h2>
+    <div id="my-res"></div>
+    <h3>My orders</h3>
+    <div id="my-orders"></div>
+  </section>
+
+  <section id="kitchen" class="page">
+    <h2>Kitchen display</h2>
+    <div id="k-board" class="board"></div>
+  </section>
+
+  <section id="about" class="page">
+    <h2>About SpiceStack</h2>
+    <p class="lead">SpiceStack: TableTurn is a restaurant reservation and pre-order system with a live kitchen display, built for the FSD course at Malla Reddy Technical Campus.</p>
+    <p>Frontend in HTML, CSS and JavaScript. Backend in Node.js and Express, with data stored in SQLite.</p>
+    <p>Team: Pathlavath Nikhil (26MVCSER0154), Kulkarni Shaivi (26MVCSER0133), Rangu Sravan Tej (26MVCSER0162).</p>
+  </section>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
